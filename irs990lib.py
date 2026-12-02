@@ -10,16 +10,19 @@ DATA_DIR = "./data"
 XBI_URL_ROOT = "https://apps.irs.gov/pub/epostcard/990/xml/" # append .../<year>/<xbi>.zip
 VERBOSE = True  # set to false in any production, maybe?
 
-class Irs990Filing:
 
-    def __init__():
-        pass
+# class Irs990Filing:
 
-    def get_director_table():
-        pass
+#     name: str
+#     ein: int
+#     address: str
+#     directors: list[dict]
 
-    def get_schedule_r_table():
-        pass
+#     def get_director_table():
+#         pass
+
+#     def get_schedule_r_table():
+#         pass
 
 
 def get_index_row_from_ein( index_df: pd.DataFrame, ein: int) -> dict:
@@ -83,6 +86,14 @@ def get_related_np_df( np_990_dict: dict ) -> pd.DataFrame:
     else:
         sch_r_df = pd.DataFrame([])
     return sch_r_df
+
+def get_grant_df( np_990_dict: dict ) -> pd.DataFrame:
+    schi_dict = np_990_dict["Return"]["ReturnData"].get("IRS990ScheduleI")
+    if schi_dict:
+        sch_i_df = pd.json_normalize(schi_dict["RecipientTable"], sep="_")
+    else:
+        sch_i_df = pd.DataFrame([])
+    return sch_i_df
 
 def main():
     pass
